@@ -442,7 +442,6 @@
         .projects-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            grid-auto-flow: dense;
             gap: 2px;
         }
 
@@ -463,12 +462,16 @@
         }
         .project-card.vertical .project-media {
             aspect-ratio: 9/16;
+            max-height: 560px;
         }
 
         .project-media iframe {
-            width: 100%; height: 100%;
+            width: 100%;
+            height: calc(100% + 58px);
             border: none;
             display: block;
+            position: absolute;
+            top: -58px; left: 0;
         }
 
         .project-media-dual {
@@ -478,9 +481,11 @@
             display: flex;
         }
         .project-media-dual iframe {
-            width: 50%; height: 100%;
+            width: 50%;
+            height: calc(100% + 58px);
             border: none;
             display: block;
+            margin-top: -58px;
         }
         .project-media-dual .divider-v {
             width: 2px; flex-shrink: 0;
@@ -693,6 +698,7 @@
             .work { padding: 5rem 1.5rem; }
             .projects-grid { grid-template-columns: 1fr; }
             .project-card.featured { grid-column: span 1; }
+            .project-card.vertical .project-media { max-height: 70vh; }
             .project-media-dual { aspect-ratio: 4/3; }
             .process { padding: 5rem 1.5rem; }
             .process-steps { grid-template-columns: 1fr 1fr; }
@@ -886,8 +892,8 @@
             </div>
 
             <!-- ROW 2: Wedding vertical (left) + Vertical project (right) -->
-            <div class="project-card reveal">
-                <div class="project-media" style="aspect-ratio:9/16; max-height:560px;">
+            <div class="project-card vertical reveal">
+                <div class="project-media">
                     <iframe src="https://drive.google.com/file/d/1McdrNXHc-rtFwhhpEyhFdphfCVtNt3fD/preview" allow="autoplay"></iframe>
                 </div>
                 <div class="project-info">
@@ -901,7 +907,7 @@
             </div>
 
             <div class="project-card vertical reveal">
-                <div class="project-media" style="aspect-ratio:9/16; max-height:560px;">
+                <div class="project-media">
                     <iframe src="https://drive.google.com/file/d/1j2sRTw175qRYpQj-dR7D5QqxM2NsyP-0/preview" allow="autoplay"></iframe>
                 </div>
                 <div class="project-info">
@@ -916,7 +922,7 @@
 
             <!-- ROW 2b: Education -->
             <div class="project-card vertical reveal">
-                <div class="project-media" style="aspect-ratio:9/16; max-height:560px;">
+                <div class="project-media">
                     <iframe src="https://drive.google.com/file/d/1GrmOge7zaQSVMS-QejFghmAkZwUf1LDT/preview" allow="autoplay"></iframe>
                 </div>
                 <div class="project-info">
@@ -930,7 +936,7 @@
             </div>
 
             <!-- ROW 3: Social Reels — full width at bottom -->
-            <div class="project-card reveal" style="grid-column: span 2;">
+            <div class="project-card featured reveal">
                 <div class="project-media-dual">
                     <iframe src="https://drive.google.com/file/d/1NhKvnr35bzcid1ET-pBYxomy52zSQhbk/preview" allow="autoplay" title="Reel 1"></iframe>
                     <div class="divider-v"></div>
